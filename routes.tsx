@@ -12,6 +12,7 @@ import NoCureNoPay from './pages/NoCureNoPay';
 import Kennisbank from './pages/Kennisbank';
 import BlogPost from './pages/BlogPost';
 import Landing from './pages/Landing';
+import AntiSpam from './pages/AntiSpam';
 import NotFound from './pages/NotFound';
 
 export const routes: RouteRecord[] = [
@@ -48,6 +49,7 @@ export const routes: RouteRecord[] = [
         ],
       },
       { path: 'no-cure-no-pay-leadgeneratie', Component: NoCureNoPay },
+      { path: 'anti-spam-policy', Component: AntiSpam },
       { path: 'kennisbank', Component: Kennisbank },
       {
         path: 'kennisbank/:slug',

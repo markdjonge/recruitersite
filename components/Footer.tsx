@@ -53,6 +53,7 @@ const Footer: React.FC = () => {
         
         <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 text-sm font-medium">
           <p>© {new Date().getFullYear()} LinkedUp</p>
+          <Link to="/anti-spam-policy" className="hover:text-white transition-colors">Anti-Spam Policy</Link>
         </div>
       </div>
     </footer>
