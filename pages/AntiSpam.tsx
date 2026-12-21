@@ -18,7 +18,7 @@ const AntiSpam: React.FC = () => {
           <section className="mb-10">
             <h2 className="text-2xl font-bold text-slate-900 mb-4">1. Scope & Coverage</h2>
             <p className="text-lg text-slate-600 leading-relaxed">
-              This policy governs all outbound electronic communications transmitted by or on behalf of LinkedUp and all auxiliary communication domains operated by the organization, specifically including linkduponline.net.
+              This policy governs all outbound electronic communications transmitted by or on behalf of LinkedUp and all auxiliary communication domains operated by the organization, specifically including linkduponline.net and linkedup-online.com.
             </p>
           </section>
 
