@@ -17,91 +17,121 @@ import { CALENDLY_URL } from '../services/calendlyService';
 import SEO from '../components/SEO';
 
 // ============================================
-// Conceptpagina voor een nieuwe dienst in ontwikkeling: Recruitment Signalen.
-// Inhoud is nog concept/dummy — bedoeld als basis om op door te bouwen.
+// Conceptpagina voor een nieuwe, zelfstandige dienst: "Voorsprong"
+// (early-signal recruitment). Werknaam — nog niet definitief.
+// Gebaseerd op briefing 30-12-2026. Cijfers zijn bewust NIET ingevuld:
+// de briefing markeert die expliciet als onbevestigde placeholders.
 // ============================================
 
 const MEETING_URL = CALENDLY_URL;
 
-// Voorbeeldweergave van het soort signalen dat de dienst zou opleveren.
-// Geen echte klantdata — illustratie van het productidee.
+// Voorbeeldweergave van het type signaal dat de dienst zou opleveren.
+// Geanonimiseerd en illustratief — geen echte kandidaten.
 const sampleSignals = [
   {
-    time: '14:02',
-    company: 'Buro Noord B.V.',
-    tag: 'Teamgroei',
-    detail: 'Team uitgebreid met 8 FTE in de afgelopen twee maanden.'
+    id: 'Kandidaat #482',
+    role: 'Senior DevOps Engineer',
+    region: 'Regio Rotterdam',
+    strength: 'Hoog',
+    detail: 'Signaal voor het eerst waargenomen 2 dagen geleden.'
   },
   {
-    time: '13:47',
-    company: 'Vantage Solutions',
-    tag: 'Financiering',
-    detail: 'Investeringsronde van €2,4M aangekondigd.'
+    id: 'Kandidaat #119',
+    role: 'Financieel Analist',
+    region: 'Regio Utrecht',
+    strength: 'Gemiddeld',
+    detail: 'Signaal voor het eerst waargenomen 5 dagen geleden.'
   },
   {
-    time: '13:22',
-    company: 'Reinders Groep',
-    tag: 'Nieuwe hiring manager',
-    detail: 'Nieuwe Head of Talent Acquisition aangesteld.'
+    id: 'Kandidaat #803',
+    role: 'Projectleider Bouw',
+    region: 'Regio Eindhoven',
+    strength: 'Hoog',
+    detail: 'Signaal voor het eerst waargenomen vandaag.'
   },
   {
-    time: '12:58',
-    company: 'Polderlicht B.V.',
-    tag: 'Vacature-activiteit',
-    detail: 'Zes nieuwe technische functies binnen twee weken.'
+    id: 'Kandidaat #256',
+    role: 'UX Designer',
+    region: 'Regio Amsterdam',
+    strength: 'Gemiddeld',
+    detail: 'Signaal voor het eerst waargenomen een week geleden.'
   }
 ];
 
-const signalCategories = [
+const applications = [
   {
-    title: 'Financiering & groei',
-    detail: 'Nieuwe investeringsrondes, overnames en officiële groei-aankondigingen.'
+    title: 'Nieuwe kandidaten ontdekken',
+    text: 'Wij signaleren wie er buiten jouw bestaande pool waarschijnlijk binnenkort openstaat voor een overstap.'
   },
   {
-    title: 'Team & organisatie',
-    detail: 'Opvallende instroom van personeel of een nieuwe leidinggevende rol.'
-  },
-  {
-    title: 'Vacature-activiteit',
-    detail: 'Een plotselinge toename in openstaande functies binnen jouw niche.'
-  },
-  {
-    title: 'Contactpersonen',
-    detail: 'Wisselingen in hiring managers en beslissers die opnieuw gaan werven.'
+    title: 'Bestaande pool doorlichten',
+    text: 'Wij screenen je eigen kandidaten- of klantenbestand op wie als eerste benaderd moet worden.'
   }
 ];
 
-const steps = [
+const deliveryOptions = [
   {
-    title: 'Wij stellen de signalen in',
-    text: 'Samen bepalen we welke niche, regio en type signalen relevant zijn voor jouw agency.'
+    title: 'Losse lijsten',
+    text: 'Periodieke rapportages met gesignaleerde kandidaten, aangeleverd als overzicht.'
   },
   {
-    title: 'Signalen komen binnen',
-    text: 'Zodra een bedrijf in jouw doelgroep een relevant signaal vertoont, zie jij dat direct.'
+    title: 'Agent-koppeling',
+    text: 'Signalen ontsloten via een AI-agent waar je direct mee kunt werken.'
   },
   {
-    title: 'Jij neemt als eerste contact op',
-    text: 'Je benadert de opdrachtgever met een voorsprong, nog voordat de vacature zichtbaar is.'
+    title: 'ATS-integratie',
+    text: 'Signalen rechtstreeks verwerkt in je bestaande ATS: kandidaten automatisch gemarkeerd of geprioriteerd.'
   }
+];
+
+const audiences = [
+  'In-house recruiters en recruitmentteams met moeilijk vervulbare of schaarse functies',
+  'Recruitment agencies die klanten een aantoonbare voorsprong willen bieden op concurrerende bureaus',
+  'Teams die willen overstappen van vacatures plaatsen en wachten naar pro-actief benaderen'
+];
+
+const benefits = [
+  {
+    title: 'First-mover edge',
+    text: 'Je benadert kandidaten voordat ze zichtbaar worden voor de rest van de markt — vóór andere recruiters en bureaus dezelfde kandidaat vinden.'
+  },
+  {
+    title: 'Hogere en snellere plaatsingsratio',
+    text: 'Vroeg in het proces zitten betekent meer tijd voor een goed gesprek en match, en dus meer succesvolle plaatsingen per vacature.'
+  },
+  {
+    title: 'Minder tijd per openstaande vacature',
+    text: 'Vacatures worden sneller ingevuld omdat je niet hoeft te wachten tot kandidaten zelf actief gaan solliciteren.'
+  }
+];
+
+const resultMetrics = [
+  'Gemiddelde voorsprong t.o.v. moment van actief zoeken',
+  'Snellere plaatsing dan gemiddeld',
+  'Hogere match- en plaatsingsratio',
+  'Aantal klanten en pilotdeelnemers'
 ];
 
 const faqs = [
   {
-    q: 'Wat zijn recruitment signalen precies?',
-    a: 'Gebeurtenissen die vaak aan werving voorafgaan: nieuwe financiering, snelle teamgroei of een nieuwe hiring manager. Wij volgen deze signalen, zodat je als agency kunt reageren voordat een vacature officieel online staat.'
+    q: 'Hoe weten jullie wie binnenkort openstaat voor een overstap?',
+    a: 'We herkennen gedragspatronen die doorgaans aan die fase voorafgaan, via vroegtijdige, data-gedreven signalering. De exacte werkwijze — welke bronnen en techniek — delen we niet extern. Wel het resultaat: eerder weten, eerder kunnen handelen.'
   },
   {
-    q: 'Hoe verschilt dit van jullie leadgeneratie-dienst?',
-    a: 'Leadgeneratie benadert hiring managers bij vacatures die al openstaan. Recruitment Signalen zit eerder in de funnel: het wijst op wervingsbehoefte vóórdat die zichtbaar is.'
+    q: 'Werkt dit ook binnen onze eigen kandidatenpool?',
+    a: 'Ja. Naast het ontdekken van nieuwe kandidaten buiten je bestand, kunnen we ook je bestaande pool doorlichten op wie er als eerste benaderd zou moeten worden.'
   },
   {
-    q: 'Wat gaat deze dienst kosten?',
-    a: 'Dat bepalen we nog. De dienst is in ontwikkeling — in een kennismaking bespreken we welk model het beste past bij hoe je nu al met LinkedUp werkt.'
+    q: 'Hoe ontvangen we de signalen?',
+    a: 'Dat kan op drie manieren: als periodieke lijst, via een AI-agent waar je direct mee werkt, of rechtstreeks verwerkt in je bestaande ATS.'
   },
   {
-    q: 'Voor welke niches werkt dit?',
-    a: 'De signalen zijn per niche en regio in te stellen, van techniek en IT tot finance en zorg. Hoe specifieker je niche, hoe scherper we kunnen filteren.'
+    q: 'Is dit onderdeel van jullie andere diensten?',
+    a: 'Nee. Dit is een zelfstandige dienst, los van leadgeneratie, sourcing en automation & AI.'
+  },
+  {
+    q: 'Wat kost het?',
+    a: 'Het prijsmodel ligt nog niet vast. In een kennismakingsgesprek bekijken we wat past bij jouw situatie.'
   }
 ];
 
@@ -159,7 +189,7 @@ const RecruitmentSignalen: React.FC = () => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          type: 'recruitment_signalen_form',
+          type: 'voorsprong_form',
           timestamp: new Date().toISOString(),
           ...formData,
           utm: utmParams.current
@@ -167,7 +197,7 @@ const RecruitmentSignalen: React.FC = () => {
       });
 
       if (response.ok) {
-        trackConversion('recruitment_signalen_form_submission');
+        trackConversion('voorsprong_form_submission');
         trackMetaLead();
         setSubmitSuccess(true);
         setFormData({ name: '', email: '', company: '', phone: '' });
@@ -185,8 +215,8 @@ const RecruitmentSignalen: React.FC = () => {
   return (
     <div className="min-h-screen bg-white font-sans text-slate-900">
       <SEO
-        title="Recruitment Signalen - Weet het vóór de vacature online staat | LinkedUp"
-        description="Recruitment Signalen van LinkedUp: ontdek wervingsbehoefte bij bedrijven nog vóórdat de vacature live staat. Nu in ontwikkeling — meld je aan voor vroege toegang."
+        title="Voorsprong - Early-signal recruitment | LinkedUp"
+        description="Voorsprong signaleert welke kandidaten binnenkort openstaan voor een overstap, nog voordat ze dat zelf kenbaar maken. Early-signal recruitment van LinkedUp."
         path="/recruitment-signalen"
       />
 
@@ -207,43 +237,40 @@ const RecruitmentSignalen: React.FC = () => {
         </div>
       </header>
 
-      {/* ===== Hero: tekst + product-mockup, asymmetrisch ===== */}
+      {/* ===== Hero ===== */}
       <section className="bg-slate-900 text-white py-20 md:py-28">
         <div className="container mx-auto px-6">
           <div className="grid lg:grid-cols-12 gap-14 items-center">
 
             <div className="lg:col-span-5">
-              <div className="flex items-center gap-2 text-sm text-slate-400 mb-6">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-yellow opacity-60"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-yellow"></span>
-                </span>
-                In ontwikkeling
-              </div>
+              <p className="text-sm text-slate-400 mb-6">Voorsprong · early-signal recruitment · in ontwikkeling</p>
 
               <h1 className="text-4xl md:text-5xl font-black leading-[1.1] mb-6 tracking-tight">
-                Weet het voordat de vacature online staat.
+                Benader kandidaten vóórdat de rest van de markt ze ziet.
               </h1>
 
               <p className="text-lg text-slate-300 mb-8 leading-relaxed max-w-md">
-                Recruitment Signalen volgt gebeurtenissen die aan werving voorafgaan — financiering,
-                teamgroei, nieuwe hiring managers — zodat jouw agency als eerste binnenkomt bij de
-                opdrachtgever.
+                De meeste kanalen wachten tot een kandidaat zichzelf actief "open to work" zet —
+                op dat moment is de concurrentie al begonnen. Voorsprong herkent de signalen die
+                daaraan voorafgaan, zodat jij eerder weet wie er binnenkort open staat voor een
+                overstap.
               </p>
 
-              <button
-                onClick={scrollToForm}
-                className="inline-flex items-center gap-2 bg-brand-yellow text-slate-900 font-black px-7 py-4 rounded-xl hover:bg-yellow-400 transition-colors"
-              >
-                Meld je aan voor vroege toegang <ArrowRight size={18} />
-              </button>
+              <div className="flex flex-wrap gap-3">
+                <button
+                  onClick={scrollToForm}
+                  className="inline-flex items-center gap-2 bg-brand-yellow text-slate-900 font-black px-7 py-4 rounded-xl hover:bg-yellow-400 transition-colors"
+                >
+                  Plan een kennismaking <ArrowRight size={18} />
+                </button>
+              </div>
             </div>
 
-            {/* Product-mockup: live signalenoverzicht */}
+            {/* Product-mockup: signalenoverzicht op kandidaatniveau */}
             <div className="lg:col-span-7">
               <div className="bg-slate-800/60 border border-white/10 rounded-2xl overflow-hidden">
                 <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
-                  <span className="text-sm font-bold text-white">Signalen</span>
+                  <span className="text-sm font-bold text-white">Gesignaleerde kandidaten</span>
                   <span className="flex items-center gap-2 text-xs text-slate-400">
                     <span className="relative flex h-1.5 w-1.5">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -256,54 +283,95 @@ const RecruitmentSignalen: React.FC = () => {
                   {sampleSignals.map((signal, i) => (
                     <div
                       key={i}
-                      className={`flex gap-4 px-5 py-4 ${i !== 0 ? 'border-t border-white/5' : ''}`}
+                      className={`flex flex-wrap items-start justify-between gap-x-4 gap-y-2 px-5 py-4 ${
+                        i !== 0 ? 'border-t border-white/5' : ''
+                      }`}
                     >
-                      <span className="text-sm text-slate-500 tabular-nums pt-0.5 w-12 flex-shrink-0">
-                        {signal.time}
-                      </span>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 mb-1">
-                          <span className="font-bold text-white text-sm">{signal.company}</span>
-                          <span className="text-xs text-brand-yellow">{signal.tag}</span>
+                          <span className="font-bold text-white text-sm">{signal.id}</span>
+                          <span className="text-sm text-slate-400">{signal.role}</span>
                         </div>
-                        <p className="text-sm text-slate-400 leading-snug">{signal.detail}</p>
+                        <p className="text-sm text-slate-500">{signal.region} · {signal.detail}</p>
                       </div>
+                      <span
+                        className={`text-xs font-bold px-2.5 py-1 rounded-full flex-shrink-0 ${
+                          signal.strength === 'Hoog'
+                            ? 'bg-brand-yellow/15 text-brand-yellow'
+                            : 'bg-white/10 text-slate-300'
+                        }`}
+                      >
+                        Signaal: {signal.strength}
+                      </span>
                     </div>
                   ))}
                 </div>
               </div>
               <p className="text-xs text-slate-500 mt-3">
-                Voorbeeldweergave ter illustratie — geen actuele klantdata.
+                Voorbeeldweergave ter illustratie — geanonimiseerd, geen echte kandidaten.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===== Wat we monitoren: editoriale tweedeling, geen iconenkaarten ===== */}
+      {/* ===== Hoe het werkt (hoofdlijnen, geen mechanisme) ===== */}
+      <section className="py-20 md:py-28">
+        <div className="container mx-auto px-6">
+          <div className="grid md:grid-cols-12 gap-x-12 gap-y-6">
+            <div className="md:col-span-4">
+              <h2 className="text-3xl md:text-4xl font-black leading-tight">Hoe het werkt</h2>
+            </div>
+            <div className="md:col-span-8">
+              <p className="text-slate-600 leading-relaxed max-w-2xl">
+                Wij analyseren gedragssignalen die doorgaans aan de "open to work"-fase voorafgaan en
+                herkennen daarin patronen die wijzen op een naderende overstap. Daardoor weten we wie
+                waarschijnlijk binnenkort openstaat, nog voordat die persoon dit zelf publiekelijk maakt.
+                De exacte signalen en techniek zijn onderdeel van onze werkwijze en worden niet extern
+                gedeeld — wel het resultaat.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== Twee toepassingen ===== */}
+      <section className="py-20 md:py-28 bg-brand-gray">
+        <div className="container mx-auto px-6">
+          <h2 className="text-3xl md:text-4xl font-black leading-tight mb-12 max-w-lg">
+            Op twee manieren inzetbaar
+          </h2>
+          <div className="grid md:grid-cols-2 gap-x-12 gap-y-10">
+            {applications.map((app, i) => (
+              <div key={i} className="md:border-l md:border-slate-300 md:pl-8">
+                <h3 className="font-black text-xl mb-3">{app.title}</h3>
+                <p className="text-slate-600 leading-relaxed">{app.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== Leveringsvormen ===== */}
       <section className="py-20 md:py-28">
         <div className="container mx-auto px-6">
           <div className="grid md:grid-cols-12 gap-x-12 gap-y-10">
             <div className="md:col-span-4">
-              <h2 className="text-3xl md:text-4xl font-black leading-tight mb-4">
-                Wat we monitoren
-              </h2>
+              <h2 className="text-3xl md:text-4xl font-black leading-tight mb-4">Hoe je het ontvangt</h2>
               <p className="text-slate-600 leading-relaxed">
-                Vier soorten signalen vormen samen een vroeg beeld van wervingsbehoefte bij een bedrijf.
-                Welke daarvan het zwaarst meewegen, stemmen we af op jouw niche.
+                Van eenvoudig tot volledig geïntegreerd in je bestaande werkwijze.
               </p>
             </div>
-
             <div className="md:col-span-8">
-              {signalCategories.map((cat, i) => (
+              {deliveryOptions.map((opt, i) => (
                 <div
                   key={i}
                   className={`flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8 py-6 ${
                     i !== 0 ? 'border-t border-slate-200' : ''
                   }`}
                 >
-                  <h3 className="font-bold text-slate-900 sm:w-56 flex-shrink-0">{cat.title}</h3>
-                  <p className="text-slate-600 leading-relaxed">{cat.detail}</p>
+                  <h3 className="font-bold text-slate-900 sm:w-48 flex-shrink-0">{opt.title}</h3>
+                  <p className="text-slate-600 leading-relaxed">{opt.text}</p>
                 </div>
               ))}
             </div>
@@ -311,34 +379,72 @@ const RecruitmentSignalen: React.FC = () => {
         </div>
       </section>
 
-      {/* ===== Van signaal naar gesprek: tijdlijn-rail ===== */}
+      {/* ===== Voor wie ===== */}
       <section className="py-20 md:py-28 bg-brand-gray">
         <div className="container mx-auto px-6">
-          <h2 className="text-3xl md:text-4xl font-black leading-tight mb-16 max-w-lg">
-            Van signaal naar gesprek
-          </h2>
+          <div className="grid md:grid-cols-12 gap-x-12 gap-y-6">
+            <div className="md:col-span-4">
+              <h2 className="text-3xl md:text-4xl font-black leading-tight">Voor wie</h2>
+            </div>
+            <div className="md:col-span-8">
+              <ul className="space-y-5">
+                {audiences.map((a, i) => (
+                  <li key={i} className="flex gap-3 text-slate-700 leading-relaxed">
+                    <Check size={20} className="text-slate-900 flex-shrink-0 mt-0.5" strokeWidth={2.5} />
+                    <span>{a}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
 
-          <div className="relative grid md:grid-cols-3 gap-10 md:gap-8">
-            <div
-              className="hidden md:block absolute top-[7px] left-[16.6%] right-[16.6%] h-px bg-slate-300"
-              aria-hidden="true"
-            ></div>
-
-            {steps.map((step, i) => (
-              <div key={i} className="relative">
-                <div className="flex md:block items-center gap-4 mb-4">
-                  <div className="relative z-10 w-4 h-4 rounded-full bg-slate-900 flex-shrink-0"></div>
-                  <span className="md:hidden text-sm font-bold text-slate-500">Stap {i + 1}</span>
-                </div>
-                <h3 className="font-black text-lg mb-2">{step.title}</h3>
-                <p className="text-slate-600 leading-relaxed">{step.text}</p>
+      {/* ===== Voordelen ===== */}
+      <section className="py-20 md:py-28">
+        <div className="container mx-auto px-6">
+          <h2 className="text-3xl md:text-4xl font-black leading-tight mb-12">Waarom eerder weten wint</h2>
+          <div>
+            {benefits.map((b, i) => (
+              <div
+                key={i}
+                className={`grid sm:grid-cols-12 gap-x-8 gap-y-2 py-7 ${i !== 0 ? 'border-t border-slate-200' : ''}`}
+              >
+                <h3 className="sm:col-span-4 font-black text-lg">{b.title}</h3>
+                <p className="sm:col-span-8 text-slate-600 leading-relaxed">{b.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ===== FAQ: gescheiden lijst, geen kaarten ===== */}
+      {/* ===== Resultaten: eerlijk, geen verzonnen cijfers ===== */}
+      <section className="py-20 md:py-28 bg-slate-900 text-slate-300">
+        <div className="container mx-auto px-6">
+          <div className="grid md:grid-cols-12 gap-x-12 gap-y-8">
+            <div className="md:col-span-4">
+              <h2 className="text-3xl md:text-4xl font-black leading-tight text-white mb-4">Resultaten</h2>
+              <p className="leading-relaxed">
+                Voorsprong draait momenteel een pilotfase. Onderstaande cijfers meten we zodra er
+                voldoende data is — we publiceren geen aannames.
+              </p>
+            </div>
+            <div className="md:col-span-8">
+              {resultMetrics.map((metric, i) => (
+                <div
+                  key={i}
+                  className={`flex items-center justify-between gap-6 py-5 ${i !== 0 ? 'border-t border-white/10' : ''}`}
+                >
+                  <span className="font-medium text-white">{metric}</span>
+                  <span className="text-sm text-slate-500 flex-shrink-0">Volgt na pilot</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== FAQ ===== */}
       <section className="py-20 md:py-28">
         <div className="container mx-auto px-6 max-w-2xl">
           <h2 className="text-3xl md:text-4xl font-black mb-10">Veelgestelde vragen</h2>
@@ -366,28 +472,28 @@ const RecruitmentSignalen: React.FC = () => {
         </div>
       </section>
 
-      {/* ===== Vroege toegang: enige formuliermoment ===== */}
-      <section className="py-20 md:py-28 bg-slate-900 text-white">
+      {/* ===== Kennismaking: enige formuliermoment ===== */}
+      <section className="py-20 md:py-28 bg-brand-gray">
         <div className="container mx-auto px-6">
           <div className="grid lg:grid-cols-12 gap-14">
             <div className="lg:col-span-5">
               <h2 className="text-3xl md:text-4xl font-black leading-tight mb-4">
-                Meld je aan voor vroege toegang.
+                Plan een kennismaking.
               </h2>
-              <p className="text-slate-300 leading-relaxed mb-8">
-                Recruitment Signalen is nog in ontwikkeling. Laat je gegevens achter en we nemen
-                contact op zodra we met de eerste agencies gaan testen.
+              <p className="text-slate-600 leading-relaxed mb-8">
+                Voorsprong is nog in ontwikkeling. Laat je gegevens achter voor een vrijblijvend
+                gesprek over een demo of proefperiode.
               </p>
               <div className="space-y-3">
                 <a
                   href={`tel:${contactInfo.phoneHref}`}
-                  className="flex items-center gap-3 text-slate-300 hover:text-white transition-colors"
+                  className="flex items-center gap-3 text-slate-700 hover:text-slate-900 transition-colors"
                 >
                   <Phone size={16} /> {contactInfo.phone}
                 </a>
                 <a
                   href={`mailto:${contactInfo.email}`}
-                  className="flex items-center gap-3 text-slate-300 hover:text-white transition-colors"
+                  className="flex items-center gap-3 text-slate-700 hover:text-slate-900 transition-colors"
                 >
                   <Mail size={16} /> {contactInfo.email}
                 </a>
@@ -396,7 +502,7 @@ const RecruitmentSignalen: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackMetaSchedule()}
-                  className="flex items-center gap-3 text-slate-300 hover:text-white transition-colors"
+                  className="flex items-center gap-3 text-slate-700 hover:text-slate-900 transition-colors"
                 >
                   <Calendar size={16} /> Plan direct een gesprek
                 </a>
@@ -404,15 +510,15 @@ const RecruitmentSignalen: React.FC = () => {
             </div>
 
             <div className="lg:col-span-7">
-              <div id="lp-form" className="bg-white text-slate-900 rounded-2xl p-8 scroll-mt-8">
+              <div id="lp-form" className="bg-white rounded-2xl p-8 scroll-mt-8">
                 {submitSuccess ? (
                   <div className="py-6">
                     <div className="bg-brand-yellow w-12 h-12 rounded-full flex items-center justify-center mb-5">
                       <Check size={24} className="text-slate-900" strokeWidth={3} />
                     </div>
-                    <h3 className="text-xl font-black mb-2">Aanmelding ontvangen</h3>
+                    <h3 className="text-xl font-black mb-2">Aanvraag ontvangen</h3>
                     <p className="text-slate-600">
-                      We nemen contact op zodra er plek is in de eerste testgroep.
+                      We nemen contact op om een moment voor een kennismaking in te plannen.
                     </p>
                   </div>
                 ) : (
@@ -437,7 +543,7 @@ const RecruitmentSignalen: React.FC = () => {
                         name="company"
                         value={formData.company}
                         onChange={handleChange}
-                        placeholder="Naam van je agency *"
+                        placeholder="Naam van je organisatie *"
                         required
                         className="w-full bg-brand-gray border-2 border-transparent p-4 rounded-xl font-medium focus:outline-none focus:border-brand-yellow transition-colors"
                       />
@@ -481,7 +587,7 @@ const RecruitmentSignalen: React.FC = () => {
                         disabled={isSubmitting}
                         className="sm:col-span-2 w-full bg-slate-900 text-white font-bold py-4 rounded-xl hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
                       >
-                        {isSubmitting ? 'Versturen...' : 'Meld je aan'} <ArrowRight size={18} />
+                        {isSubmitting ? 'Versturen...' : 'Plan een kennismaking'} <ArrowRight size={18} />
                       </button>
                       <p className="sm:col-span-2 text-center text-slate-400 text-xs flex items-center justify-center gap-1">
                         <ShieldCheck size={14} /> 100% vrijblijvend. Wij verkopen je data nooit door.
