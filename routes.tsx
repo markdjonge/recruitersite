@@ -12,6 +12,7 @@ import NoCureNoPay from './pages/NoCureNoPay';
 import Kennisbank from './pages/Kennisbank';
 import BlogPost from './pages/BlogPost';
 import Landing from './pages/Landing';
+import RecruitmentSignalen from './pages/RecruitmentSignalen';
 import AntiSpam from './pages/AntiSpam';
 import NotFound from './pages/NotFound';
 
@@ -20,6 +21,11 @@ export const routes: RouteRecord[] = [
   {
     path: '/start',
     Component: Landing,
+  },
+  // Testlandingspagina voor nieuwe dienst "Recruitment Signalen"
+  {
+    path: '/recruitment-signalen',
+    Component: RecruitmentSignalen,
   },
   // Alle reguliere pagina's onder de standaard layout
   {
